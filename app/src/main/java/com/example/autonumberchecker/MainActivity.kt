@@ -136,7 +136,7 @@ fun AutoNumberDashboardScreen() {
                 val matchesOrder = orderNumberStr == cleanQuery || (!isOrderSearch && orderNumberStr.contains(cleanQuery))
                 val matchesPhone = !isOrderSearch && (
                     item.cleanNumber.contains(cleanQuery) ||
-                    item.fullIndonesiaNumber.replace("+", "").contains(cleanQuery)
+                    item.fullLaosNumber.replace("+", "").contains(cleanQuery)
                 )
                 if (matchesOrder || matchesPhone) Pair(index, item) else null
             }
@@ -182,7 +182,7 @@ fun AutoNumberDashboardScreen() {
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "AutoNumber AI +62",
+                            text = "AutoNumber AI Laos +856",
                             color = Color.White,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
@@ -296,7 +296,7 @@ fun AutoNumberDashboardScreen() {
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = "+62",
+                                text = "+856",
                                 color = Color(0xFF38E8FF),
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold
@@ -725,7 +725,7 @@ private fun PhoneQueueRowItem(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "#$orderNumber • +62${item.cleanNumber}",
+                    text = "#$orderNumber • +856${item.cleanNumber}",
                     color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
