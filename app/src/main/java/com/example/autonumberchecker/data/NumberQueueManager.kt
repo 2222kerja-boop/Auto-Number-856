@@ -23,7 +23,7 @@ data class PhoneItem(
     val cleanNumber: String,
     val status: NumberStatus = NumberStatus.PENDING
 ) {
-    val fullIndonesiaNumber: String get() = "+62$cleanNumber"
+    val fullLaosNumber: String get() = "+856$cleanNumber"
 }
 
 data class AutomationState(
@@ -64,7 +64,7 @@ object NumberQueueManager {
         val parsedList = mutableListOf<PhoneItem>()
         var index = 0
         rawText.lineSequence().forEach { line ->
-            val cleaned = cleanIndonesiaNumber(line)
+            val cleaned = cleanLaosNumber(line)
             if (cleaned.length >= 8) {
                 parsedList.add(
                     PhoneItem(
@@ -90,17 +90,17 @@ object NumberQueueManager {
         }
     }
 
-    private fun cleanIndonesiaNumber(raw: String): String {
+    private fun cleanLaosNumber(raw: String): String {
         val digits = raw.replace(Regex("[^0-9]"), "")
         return when {
-            digits.startsWith("62") -> digits.removePrefix("62")
+            digits.startsWith("856") -> digits.removePrefix("856")
             digits.startsWith("0") -> digits.removePrefix("0")
             else -> digits
         }
     }
 
     private fun getFileName(context: Context, uri: Uri): String {
-        var name = "nomor_indo.txt"
+        var name = "nomor_laos.txt"
         context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             if (cursor.moveToFirst() && nameIndex >= 0) {
@@ -117,7 +117,7 @@ object NumberQueueManager {
             currentList.indexOfFirst { item ->
                 item.cleanNumber.contains(trimmed, ignoreCase = true) ||
                     item.rawNumber.contains(trimmed, ignoreCase = true) ||
-                    item.fullIndonesiaNumber.contains(trimmed, ignoreCase = true)
+                    item.fullLaosNumber.contains(trimmed, ignoreCase = true)
             }
         } else {
             -1
@@ -248,6 +248,6 @@ object NumberQueueManager {
     fun getVerifiedNumbersText(): String {
         return _state.value.items
             .filter { it.status == NumberStatus.VERIFIED }
-            .joinToString("\n") { it.fullIndonesiaNumber }
+            .joinToString("\n") { it.fullLaosNumber }
     }
 }
