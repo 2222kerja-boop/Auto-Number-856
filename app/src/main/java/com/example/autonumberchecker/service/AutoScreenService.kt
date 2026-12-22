@@ -343,7 +343,7 @@ class AutoScreenService : AccessibilityService() {
             val className = node.className?.toString() ?: ""
             if (node.isVisibleToUser && (className.contains("EditText") || node.isEditable)) {
                 val txt = node.text?.toString()?.lowercase() ?: ""
-                if (!txt.contains("indonesia")) {
+                if (!txt.contains("laos")) {
                     editTexts.add(node)
                 }
             }
@@ -380,7 +380,7 @@ class AutoScreenService : AccessibilityService() {
 
         node.refresh()
         val currentDigits = node.text?.toString()?.replace(Regex("[^0-9]"), "") ?: ""
-        val digitsWithoutPrefix = currentDigits.removePrefix("62")
+        val digitsWithoutPrefix = currentDigits.removePrefix("856")
 
         if (!setSuccess || digitsWithoutPrefix.isEmpty()) {
             val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
