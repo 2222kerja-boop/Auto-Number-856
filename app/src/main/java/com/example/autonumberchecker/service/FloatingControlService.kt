@@ -53,7 +53,7 @@ class FloatingControlService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
-                "AutoNumber AI +62 Kontrol",
+                "AutoNumber AI Laos +856 Kontrol",
                 NotificationManager.IMPORTANCE_LOW
             )
             getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
@@ -61,14 +61,14 @@ class FloatingControlService : Service() {
 
         val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, channelId)
-                .setContentTitle("AutoNumber AI +62 Aktif")
+                .setContentTitle("AutoNumber AI Laos +856 Aktif")
                 .setContentText("Sinkron dengan WhatsApp & Gboard")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .build()
         } else {
             @Suppress("DEPRECATION")
             Notification.Builder(this)
-                .setContentTitle("AutoNumber AI +62 Aktif")
+                .setContentTitle("AutoNumber AI Laos +856 Aktif")
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .build()
         }
